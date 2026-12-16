@@ -1,0 +1,37 @@
+name: Monitor IEM Rio
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+    inputs:
+      teste:
+        description: "Só enviar aviso de teste"
+        type: boolean
+        default: false
+permissions:
+  contents: write
+concurrency:
+  group: monitor
+jobs:
+  checar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      NTFY_TOPICO: ${{ secrets.NTFY_TOPICO }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Aviso de teste
+        if: ${{ inputs.teste }}
+        run: python3 monitor.py --teste
+      - name: Verificar
+        if: ${{ !inputs.teste }}
+        run: python3 monitor.py
+      - name: Salvar estado
+        run: |
+          git add -A estado.json 2>/dev/null || true
+          if ! git diff --cached --quiet; then
+            git config user.name "monitor"
+            git config user.email "monitor@users.noreply.github.com"
+            git commit -m "estado"
+            git push
+          fi

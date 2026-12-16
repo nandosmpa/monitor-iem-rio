@@ -1,0 +1,17 @@
+{
+  "falhas": {
+    "ESL": 0,
+    "Dust2": 0
+  },
+  "ingressos": {
+    "IEM Infield 3 day ticket": "fechado",
+    "IEM Lower Ranks 3 day ticket": "fechado",
+    "IEM Upper Ranks 3 day ticket": "fechado",
+    "IEM Infield 1 day ticket": "fechado",
+    "IEM Lower Ranks 1 day ticket": "aberto",
+    "IEM Upper Ranks 1 day ticket": "aberto",
+    "IEM+ EXPERIENCE Ticket Addon": "aberto"
+  },
+  "noticias": [],
+  "semana": "2026-S51"
+}
